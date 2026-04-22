@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
-import '../../models/basement_style.dart';
+import '../../models/music_studio_style.dart';
 import '../../services/storage_service.dart';
 import '../../theme/app_theme.dart';
 import '../main/main_screen.dart';
@@ -19,7 +19,7 @@ import 'package:path_provider/path_provider.dart';
 class ResultScreen extends StatefulWidget {
   final String originalPath;
   final String resultPath;
-  final BasementStyle style;
+  final MusicStudioStyle style;
   final Map<String, dynamic> settings;
 
   const ResultScreen({
@@ -71,10 +71,10 @@ class _ResultScreenState extends State<ResultScreen> {
     return const _ImageError();
   }
 
-  void _saveBasement() async {
+  void _saveMusicStudio() async {
     HapticFeedback.mediumImpact();
     final storage = context.read<StorageService>();
-    final current = await storage.loadBasements();
+    final current = await storage.loadMusicStudios();
 
     // Avoid duplicate saves (already saved by GeneratingScreen)
     final alreadySaved = current.any((g) =>
@@ -82,7 +82,7 @@ class _ResultScreenState extends State<ResultScreen> {
         g.originalImagePath == widget.originalPath);
 
     if (!alreadySaved) {
-      await storage.saveBasements(current); // already saved by generating screen
+      await storage.saveMusicStudios(current); // already saved by generating screen
     }
 
     if (mounted) {
@@ -96,7 +96,7 @@ class _ResultScreenState extends State<ResultScreen> {
             children: [
               Icon(Icons.check_circle_rounded, color: Colors.white, size: 20),
               SizedBox(width: 10),
-              Text('Saved to your basement collection!',
+              Text('Saved to your music studio collection!',
                   style: TextStyle(fontWeight: FontWeight.w500)),
             ],
           ),
@@ -164,7 +164,7 @@ class _ResultScreenState extends State<ResultScreen> {
       final localPath = await _getLocalPath();
       await Share.shareXFiles(
         [XFile(localPath)],
-        text: 'Check out my custom basement design from Basement AI! #BasementAI',
+        text: 'Check out my custom music studio design from Music Studio AI! #MusicStudioAI',
       );
     } catch (e) {
       if (mounted) {
@@ -323,7 +323,7 @@ class _ResultScreenState extends State<ResultScreen> {
                 Image.asset('assets/icon.png', width: 32, height: 32),
                 const SizedBox(width: 8),
                 const Text(
-                  'Basement AI',
+                  'Music Studio AI',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w800,
@@ -339,10 +339,10 @@ class _ResultScreenState extends State<ResultScreen> {
                     // Perspective: We need the ID to update storage.
                     // For now, we'll try to find it by path.
                     final storage = context.read<StorageService>();
-                    final basements = await storage.loadBasements();
-                    final index = basements.indexWhere((g) => g.resultImagePath == widget.resultPath);
+                    final musicStudios = await storage.loadMusicStudios();
+                    final index = musicStudios.indexWhere((g) => g.resultImagePath == widget.resultPath);
                     if (index != -1) {
-                      await storage.toggleFavorite(basements[index].id);
+                      await storage.toggleFavorite(musicStudios[index].id);
                     }
                   },
                   child: Container(
@@ -490,7 +490,7 @@ class _ResultScreenState extends State<ResultScreen> {
                         child: SizedBox(
                           height: 56,
                           child: ElevatedButton(
-                            onPressed: _isSaved ? null : _saveBasement,
+                            onPressed: _isSaved ? null : _saveMusicStudio,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: _isSaved
                                   ? Colors.white.withValues(alpha: 0.1)

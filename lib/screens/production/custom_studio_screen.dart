@@ -5,17 +5,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
-import '../../models/basement_style.dart';
+import '../../models/music_studio_style.dart';
 import '../../mock/mock_data.dart';
 import 'generating_screen.dart';
 import 'prompt_preview_screen.dart';
 import '../../src/constant.dart';
-import '../../services/basement_generation_service.dart';
+import '../../services/music_studio_generation_service.dart';
 import '../../theme/app_theme.dart';
 
 class CustomStudioScreen extends StatefulWidget {
   final String imagePath;
-  final BasementStyle selectedStyle;
+  final MusicStudioStyle selectedStyle;
 
   const CustomStudioScreen({
     super.key,
@@ -41,7 +41,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
   double _colorVibrancy = 0.6;
   double _brightness = 0.6;
 
-  String _roomType = 'Home Theater';
+  String _roomType = 'Vocal Booth';
   String _atmosphere = 'Cozy';
   String _timeOfDay = 'Golden Hour';
   int _selectedFloor = 0;
@@ -58,24 +58,24 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
   bool _isManualPrompt = false;
 
   // ── Static data ────────────────────────────────────────────────────────────
-  static const _roomTypeData = [
-    {'name': 'Home Theater', 'icon': '🎬', 'color': Color(0xFF5C6BC0), 'desc': 'Cinematic experience'},
-    {'name': 'Gaming Den', 'icon': '🎮', 'color': Color(0xFFE91E63), 'desc': 'Epic gaming setup'},
-    {'name': 'Bar & Lounge', 'icon': '🍸', 'color': Color(0xFFFF9800), 'desc': 'Entertain in style'},
-    {'name': 'Gym & Fitness', 'icon': '💪', 'color': Color(0xFFFF5722), 'desc': 'Train at home'},
-    {'name': 'Music Studio', 'icon': '🎵', 'color': Color(0xFF9C27B0), 'desc': 'Create your sound'},
-    {'name': 'Wine Cellar', 'icon': '🍷', 'color': Color(0xFF795548), 'desc': 'Aged to perfection'},
-    {'name': 'Craft Room', 'icon': '🎨', 'color': Color(0xFF4CAF50), 'desc': 'Make & create'},
-    {'name': 'Man Cave', 'icon': '🏆', 'color': Color(0xFF607D8B), 'desc': 'Your private retreat'},
+    static const _roomTypeData = [
+    {'name': 'Vocal Booth', 'icon': '🎤', 'color': Color(0xFF5C6BC0), 'desc': 'Isolated vocals'},
+    {'name': 'Beat Making', 'icon': '🎹', 'color': Color(0xFFE91E63), 'desc': 'Electronic production'},
+    {'name': 'Live Room', 'icon': '🥁', 'color': Color(0xFFFF9800), 'desc': 'Full band recording'},
+    {'name': 'Mastering', 'icon': '🎚️', 'color': Color(0xFFFF5722), 'desc': 'Critical listening'},
+    {'name': 'Podcasting', 'icon': '🎙️', 'color': Color(0xFF9C27B0), 'desc': 'Broadcast ready'},
+    {'name': 'DJ Booth', 'icon': '🎧', 'color': Color(0xFF795548), 'desc': 'Mixing & scratching'},
+    {'name': 'Synth Lab', 'icon': '🎛️', 'color': Color(0xFF4CAF50), 'desc': 'Modular heaven'},
+    {'name': 'Acoustic Lounge', 'icon': '🎸', 'color': Color(0xFF607D8B), 'desc': 'Warm & woody'},
   ];
 
-  static const _atmosphereData = [
-    {'name': 'Cozy', 'icon': '🕯️', 'color': Color(0xFFFF9800), 'desc': 'Warm & inviting'},
+    static const _atmosphereData = [
+    {'name': 'Professional', 'icon': '🏢', 'color': Color(0xFFFF9800), 'desc': 'Clean & focused'},
     {'name': 'Cyberpunk', 'icon': '⚡', 'color': Color(0xFFE91E63), 'desc': 'Neon & futuristic'},
     {'name': 'Industrial', 'icon': '⚙️', 'color': Color(0xFF607D8B), 'desc': 'Raw & edgy'},
-    {'name': 'Luxurious', 'icon': '👑', 'color': Color(0xFFFFD700), 'desc': 'Premium & elegant'},
-    {'name': 'Rustic', 'icon': '🪵', 'color': Color(0xFF795548), 'desc': 'Natural & warm'},
-    {'name': 'Retro', 'icon': '📺', 'color': Color(0xFF4CAF50), 'desc': 'Nostalgic vibes'},
+    {'name': 'Creative', 'icon': '🎨', 'color': Color(0xFFFFD700), 'desc': 'Inspiring & colorful'},
+    {'name': 'Vintage', 'icon': '📼', 'color': Color(0xFF795548), 'desc': 'Warm analog vibes'},
+    {'name': 'Cozy', 'icon': '🛋️', 'color': Color(0xFF4CAF50), 'desc': 'Relaxed workflow'},
   ];
 
   static const _timeData = [
@@ -87,24 +87,24 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
     {'name': 'Night', 'icon': '🌃', 'color': Color(0xFF5C6BC0)},
   ];
 
-  static const _wallFinishData = [
-    {'name': 'Painted\nDrywall', 'icon': '🎨'},
-    {'name': 'Exposed\nBrick', 'icon': '🧱'},
-    {'name': 'Wood\nPanel', 'icon': '🪵'},
-    {'name': 'Shiplap', 'icon': '🔲'},
-    {'name': 'Stone\nWall', 'icon': '🪨'},
+    static const _wallFinishData = [
+    {'name': 'Acoustic Foam', 'icon': '⬛'},
+    {'name': 'Wood Diffusers', 'icon': '🪵'},
+    {'name': 'Fabric Panels', 'icon': '🔲'},
+    {'name': 'Exposed Brick', 'icon': '🧱'},
+    {'name': 'Stone Wall', 'icon': '🪨'},
     {'name': 'Concrete', 'icon': '⬜'},
-    {'name': 'Wallpaper', 'icon': '🖼️'},
-    {'name': 'Wainscoting', 'icon': '📐'},
+    {'name': 'Sound Blankets', 'icon': '🧶'},
+    {'name': 'Gobo Panels', 'icon': '🚧'},
   ];
 
-  static const _ceilingTypeData = [
-    {'name': 'Smooth\nDrywall', 'icon': '⬛', 'desc': 'Clean & simple'},
-    {'name': 'Exposed\nPipes', 'icon': '🔧', 'desc': 'Industrial look'},
-    {'name': 'Drop\nTiles', 'icon': '⏹️', 'desc': 'Acoustic tiles'},
-    {'name': 'Wood\nBeams', 'icon': '🪵', 'desc': 'Rustic beams'},
-    {'name': 'Tray\nCeiling', 'icon': '📥', 'desc': 'Elegant recess'},
-    {'name': 'Coffered', 'icon': '🔳', 'desc': 'Elegantly gridded'},
+    static const _ceilingTypeData = [
+    {'name': 'Cloud Panels', 'icon': '☁️', 'desc': 'Suspended acoustics'},
+    {'name': 'Exposed Pipes', 'icon': '🔧', 'desc': 'Industrial look'},
+    {'name': 'Drop Tiles', 'icon': '⏹️', 'desc': 'Acoustic tiles'},
+    {'name': 'Wood Beams', 'icon': '🪵', 'desc': 'Warm diffusion'},
+    {'name': 'Bass Traps', 'icon': '📐', 'desc': 'Corner treatment'},
+    {'name': 'Smooth Drywall', 'icon': '⬛', 'desc': 'Clean & simple'},
   ];
 
   static const _sectionTabs = ['Vibe', 'Walls', 'Flooring', 'Lighting', 'Amenities'];
@@ -122,7 +122,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
 
   void _updateAutoPrompt() {
     if (_isManualPrompt) return;
-    final prompt = BasementPromptBuilder.build(
+    final prompt = MusicStudioPromptBuilder.build(
       styleName: widget.selectedStyle.name,
       settings: _allSettings,
     );
@@ -166,7 +166,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
       _tvScreenSize = 0.5;
       _colorVibrancy = 0.6;
       _brightness = 0.6;
-      _roomType = 'Home Theater';
+      _roomType = 'Vocal Booth';
       _atmosphere = 'Cozy';
       _timeOfDay = 'Golden Hour';
       _selectedFloor = 0;
@@ -716,9 +716,9 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             height: 110,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: MockData.hardscapeOptions.length,
+              itemCount: MockData.acousticTreatmentOptions.length,
               itemBuilder: (_, i) {
-                final opt = MockData.hardscapeOptions[i];
+                final opt = MockData.acousticTreatmentOptions[i];
                 final isSelected = _selectedFloor == i;
                 return GestureDetector(
                   onTap: () {
@@ -972,9 +972,9 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             height: 102,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: MockData.waterFeatures.length,
+              itemCount: MockData.studioGearOptions.length,
               itemBuilder: (_, i) {
-                final opt = MockData.waterFeatures[i];
+                final opt = MockData.studioGearOptions[i];
                 final isSelected = _selectedAmenityType == i;
                 return GestureDetector(
                   onTap: () {
@@ -1025,18 +1025,18 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             ),
           ),
           const SizedBox(height: 20),
-          _SectionLabel(label: 'Storage & Display', icon: Icons.storage_outlined),
+          _SectionLabel(label: 'Studio Gear', icon: Icons.storage_outlined),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              '📦 Hidden Storage',
-              '🗄️ Built-in Cabinets',
-              '📚 Open Shelving',
-              '🧹 Utility Area',
-              '🪣 Laundry Corner',
-              '🔒 Safe Room',
+              '🗄️ Rack Gear',
+              '🔌 Patch Bays',
+              '🎸 Guitar Stands',
+              '🎹 Keyboard Stands',
+              '🎤 Mic Stands',
+              '📻 Outboard Gear',
             ].map((feat) {
               final isOn = _activeFeatures.contains(feat);
               return GestureDetector(
@@ -1078,18 +1078,18 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             }).toList(),
           ),
           const SizedBox(height: 20),
-          _SectionLabel(label: 'Comfort & Decor', icon: Icons.design_services_outlined),
+          _SectionLabel(label: 'Studio Vibe', icon: Icons.design_services_outlined),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              '🪴 Indoor Plants',
-              '🖼️ Gallery Wall',
-              '🔥 Fireplace',
-              '🪞 Full Mirror',
-              '🎭 Feature Wall',
-              '🏆 Trophy Shelf',
+              '🪴 Studio Plants',
+              '📀 Platinum Records',
+              '🛋️ Producer Couch',
+              '🌋 Lava Lamp',
+              '💡 LED Strips',
+              '🎧 Headphone Mount',
             ].map((feat) {
               final isOn = _activeFeatures.contains(feat);
               return GestureDetector(

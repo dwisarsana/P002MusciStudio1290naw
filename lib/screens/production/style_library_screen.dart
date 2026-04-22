@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../theme/app_theme.dart';
 import '../../mock/mock_data.dart';
-import '../../models/basement_style.dart';
+import '../../models/music_studio_style.dart';
 import 'custom_studio_screen.dart';
 
 class StyleLibraryScreen extends StatefulWidget {
@@ -33,7 +33,7 @@ class _StyleLibraryScreenState extends State<StyleLibraryScreen>
     {'name': 'Relaxation', 'icon': Icons.spa_rounded, 'emoji': '🧘'},
   ];
 
-  List<BasementStyle> get _filteredStyles {
+  List<MusicStudioStyle> get _filteredStyles {
     final category = _categories[_selectedCategoryIndex]['name'] as String;
     var styles = category == 'All'
         ? MockData.styles
@@ -51,7 +51,7 @@ class _StyleLibraryScreenState extends State<StyleLibraryScreen>
     return styles;
   }
 
-  void _showStyleDetail(BasementStyle style) {
+  void _showStyleDetail(MusicStudioStyle style) {
     HapticFeedback.lightImpact();
     showModalBottomSheet(
       context: context,
@@ -337,7 +337,7 @@ class _AppBarAction extends StatelessWidget {
 }
 
 class _StyleGridCard extends StatelessWidget {
-  final BasementStyle style;
+  final MusicStudioStyle style;
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onFavorite;
@@ -460,7 +460,7 @@ class _StyleGridCard extends StatelessWidget {
 }
 
 class _StyleListCard extends StatelessWidget {
-  final BasementStyle style;
+  final MusicStudioStyle style;
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onFavorite;
@@ -538,7 +538,7 @@ class _StyleListCard extends StatelessWidget {
 }
 
 class _StyleDetailSheet extends StatelessWidget {
-  final BasementStyle style;
+  final MusicStudioStyle style;
   final bool isFavorite;
   final VoidCallback onFavorite;
   final VoidCallback onSelect;

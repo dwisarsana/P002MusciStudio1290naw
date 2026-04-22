@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class BasementStyle {
+class MusicStudioStyle {
   final String id;
   final String name;
   final String description;
@@ -14,7 +14,7 @@ class BasementStyle {
   final String moodDescription;
   final Color? accentColor;
 
-  const BasementStyle({
+  const MusicStudioStyle({
     required this.id,
     required this.name,
     required this.description,

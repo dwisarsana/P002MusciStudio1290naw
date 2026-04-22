@@ -1,4 +1,4 @@
-// RevenueCat + helper premium for Basement AI (iOS + Android ready)
+// RevenueCat + helper premium for Music Studio AI (iOS + Android ready)
 
 import 'dart:async';
 import 'dart:io';
@@ -19,12 +19,12 @@ const amazonApiKey = 'amazon_api_key'; // Android (Amazon)
 const appleApiKey = 'appl_KEWWHMhhILmVXtUgAYxPqCiwpbB'; // iOS
 
 const appId =
-    'app.basement.ai'; // Basement AI identifier
+    'app.musicStudio.ai'; // Music Studio AI identifier
 
-const entitlementKey = 'basement'; // Generic entitlement key
+const entitlementKey = 'musicStudio'; // Generic entitlement key
 const int kPremiumDailyLimit = 10;
 
-const tokenPack5Id = 'ai.basement.token5';
+const tokenPack5Id = 'ai.musicStudio.token5';
 const String kToken5ProductId = tokenPack5Id;
 
 const String kPrivacyPolicyUrl = 'https://appsbylily.com/privacy.html';
@@ -40,7 +40,7 @@ ValueListenable<int> get tokenBalanceListenable => _tokenBalance;
 StreamSubscription<int>? _tokenSubscription;
 
 // =================== TOTAL GENERATION COUNT ===================
-const String _kTotalGenerationKey = 'basement_ai_total_generations';
+const String _kTotalGenerationKey = 'musicStudio_ai_total_generations';
 
 Future<int> getTotalGenerationCount() async {
   final prefs = await SharedPreferences.getInstance();
@@ -54,7 +54,7 @@ Future<void> incrementTotalGenerationCount() async {
 }
 
 // =================== DEVELOPER MODE (Debug Only) ===================
-const String _kDevModeKey = 'basement_developer_mode_enabled';
+const String _kDevModeKey = 'musicStudio_developer_mode_enabled';
 bool _devModeEnabled = false;
 
 /// Check if developer mode is enabled (bypasses premium checks for testing)
@@ -123,7 +123,7 @@ Future<void> debugSetFreeUser() async {
 bool _paywallShowing = false;
 const _justPurchasedKey = 'just_purchased_ms';
 const _suppressMinutesAfterPurchase = 10;
-const _kPremiumDailyKeyPrefix = 'basement_ai_premium_daily_';
+const _kPremiumDailyKeyPrefix = 'musicStudio_ai_premium_daily_';
 
 // =================== INIT ===================
 Future<void> initRevenueCat() async {
@@ -199,11 +199,11 @@ Future<bool> presentPaywallGuarded(
   _paywallShowing = true;
 
   try {
-    debugPrint('🟢 Opening Basement AI paywall (forceLoading: $forceLoading)...');
+    debugPrint('🟢 Opening Music Studio AI paywall (forceLoading: $forceLoading)...');
     await Navigator.of(context).push(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => BasementAIPaywall(forceLoading: forceLoading),
+        builder: (_) => MusicStudioAIPaywall(forceLoading: forceLoading),
       ),
     );
 

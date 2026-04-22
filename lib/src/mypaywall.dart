@@ -1,5 +1,5 @@
 // lib/src/mypaywall.dart
-// Basement AI — Premium Paywall Screen
+// Music Studio AI — Premium Paywall Screen
 
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
@@ -16,15 +16,15 @@ import 'constant.dart'
         kPrivacyPolicyUrl,
         kTermsOfUseUrl;
 
-class BasementAIPaywall extends StatefulWidget {
+class MusicStudioAIPaywall extends StatefulWidget {
   final bool forceLoading;
-  const BasementAIPaywall({super.key, this.forceLoading = false});
+  const MusicStudioAIPaywall({super.key, this.forceLoading = false});
 
   @override
-  State<BasementAIPaywall> createState() => _BasementAIPaywallState();
+  State<MusicStudioAIPaywall> createState() => _MusicStudioAIPaywallState();
 }
 
-class _BasementAIPaywallState extends State<BasementAIPaywall>
+class _MusicStudioAIPaywallState extends State<MusicStudioAIPaywall>
     with SingleTickerProviderStateMixin {
   Offerings? _offerings;
   StoreProduct? _token5;
@@ -123,7 +123,7 @@ class _BasementAIPaywallState extends State<BasementAIPaywall>
       if (isPro) {
         if (Navigator.canPop(context)) Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Welcome to Basement AI Premium!')),
+          const SnackBar(content: Text('Welcome to Music Studio AI Premium!')),
         );
       }
     } catch (e) {
@@ -329,7 +329,7 @@ class _BasementAIPaywallState extends State<BasementAIPaywall>
           ),
           const SizedBox(height: 24),
           const Text(
-            'Basement AI Premium',
+            'Music Studio AI Premium',
             style: TextStyle(
               color: Colors.white,
               fontSize: 26,
@@ -346,10 +346,10 @@ class _BasementAIPaywallState extends State<BasementAIPaywall>
           const SizedBox(height: 40),
 
           _sectionTitle('Premium Features'),
-          _feature(CupertinoIcons.infinite, 'Unlimited Basement generations'),
+          _feature(CupertinoIcons.infinite, 'Unlimited MusicStudio generations'),
           _feature(
             CupertinoIcons.paintbrush,
-            'Access all 100+ Premium basement styles',
+            'Access all 100+ Premium music studio styles',
           ),
           _feature(CupertinoIcons.photo_fill, 'High-resolution 4K exports'),
           _feature(CupertinoIcons.bolt_fill, 'Priority AI Rendering'),

@@ -10,18 +10,18 @@ void main() async {
   // Initialize storage service
   // For now we just create it, but in real app we might await some init
 
-  runApp(const BasementAIApp());
+  runApp(const MusicStudioAIApp());
 }
 
-class BasementAIApp extends StatelessWidget {
-  const BasementAIApp({super.key});
+class MusicStudioAIApp extends StatelessWidget {
+  const MusicStudioAIApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [Provider<StorageService>(create: (_) => StorageService())],
       child: MaterialApp(
-        title: 'Basement AI',
+        title: 'Music Studio AI',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         home: const SplashScreen(),

@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
-import '../../models/basement_model.dart';
-import '../../models/basement_style.dart';
-import '../../services/basement_generation_service.dart';
+import '../../models/music_studio_model.dart';
+import '../../models/music_studio_style.dart';
+import '../../services/music_studio_generation_service.dart';
 import '../../services/storage_service.dart';
 import '../../theme/app_theme.dart';
 import 'result_screen.dart';
@@ -15,7 +15,7 @@ import '../../src/constant.dart';
 
 class GeneratingScreen extends StatefulWidget {
   final String imagePath;
-  final BasementStyle style;
+  final MusicStudioStyle style;
   final Map<String, dynamic> settings;
   final String? manualPrompt;
 
@@ -35,9 +35,9 @@ class _GeneratingScreenState extends State<GeneratingScreen>
     with TickerProviderStateMixin {
   late final AnimationController _rotateCtrl;
   late final AnimationController _pulseCtrl;
-  final _service = BasementGenerationService();
+  final _service = MusicStudioGenerationService();
 
-  String _statusMessage = 'Analyzing your basement...';
+  String _statusMessage = 'Analyzing your musicStudio...';
   double _progress = 0.0;
   bool _hasError = false;
   String _errorMsg = '';
@@ -67,10 +67,10 @@ class _GeneratingScreenState extends State<GeneratingScreen>
 
   Future<void> _generate() async {
     final messages = [
-      (0.1, 'Analyzing basement space...'),
+      (0.1, 'Analyzing music studio space...'),
       (0.25, 'Building style prompt...'),
       (0.45, 'Connecting to AI service...'),
-      (0.65, 'Generating your basement design...'),
+      (0.65, 'Generating your music studio design...'),
       (0.85, 'Finalizing details...'),
     ];
 
@@ -114,7 +114,7 @@ class _GeneratingScreenState extends State<GeneratingScreen>
 
       setState(() {
         _progress = 1.0;
-        _statusMessage = 'Your basement is ready!';
+        _statusMessage = 'Your music studio is ready!';
       });
 
       // Save to history
@@ -159,8 +159,8 @@ class _GeneratingScreenState extends State<GeneratingScreen>
   Future<void> _saveToHistory(String resultUrl) async {
     try {
       final storage = context.read<StorageService>();
-      final current = await storage.loadBasements();
-      final basement = BasementModel(
+      final current = await storage.loadMusicStudios();
+      final musicStudio = MusicStudioModel(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         originalImagePath: widget.imagePath,
         resultImagePath: resultUrl,
@@ -168,7 +168,7 @@ class _GeneratingScreenState extends State<GeneratingScreen>
         timestamp: DateTime.now(),
         settings: widget.settings,
       );
-      await storage.saveBasements([basement, ...current]);
+      await storage.saveMusicStudios([musicStudio, ...current]);
       // Increment session count for settings screen
       await incrementTotalGenerationCount();
     } catch (e) {
@@ -198,7 +198,7 @@ class _GeneratingScreenState extends State<GeneratingScreen>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Animated basement icon
+        // Animated music studio icon
         SizedBox(
           width: 160,
           height: 160,
@@ -286,7 +286,7 @@ class _GeneratingScreenState extends State<GeneratingScreen>
         const SizedBox(height: 24),
 
         Text(
-          'Creating Your Basement',
+          'Creating Your MusicStudio',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.w800,

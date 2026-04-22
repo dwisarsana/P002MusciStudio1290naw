@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
-import '../../models/basement_model.dart';
+import '../../models/music_studio_model.dart';
 import '../../services/storage_service.dart';
 import '../../theme/app_theme.dart';
 
@@ -50,7 +50,7 @@ class HistoryScreen extends StatefulWidget {
 }
 
 class _HistoryScreenState extends State<HistoryScreen> {
-  late Future<List<BasementModel>> _basementsFuture;
+  late Future<List<MusicStudioModel>> _musicStudiosFuture;
   _SortOption _sortOption = _SortOption.newest;
   bool _isSelecting = false;
   final Set<String> _selectedIds = {};
@@ -62,7 +62,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   void _loadData() {
-    _basementsFuture = context.read<StorageService>().loadBasements();
+    _musicStudiosFuture = context.read<StorageService>().loadMusicStudios();
   }
 
   void _reload() {
@@ -73,7 +73,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     });
   }
 
-  List<BasementModel> _sort(List<BasementModel> list) {
+  List<MusicStudioModel> _sort(List<MusicStudioModel> list) {
     final sorted = [...list];
     switch (_sortOption) {
       case _SortOption.newest:
@@ -109,7 +109,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       );
 
   // ── Delete selected ──────────────────────────────────────
-  Future<void> _deleteSelected(List<BasementModel> all) async {
+  Future<void> _deleteSelected(List<MusicStudioModel> all) async {
     final confirm = await _showDeleteDialog(
         context, '${_selectedIds.length} item(s)');
     if (!confirm) return;
@@ -117,7 +117,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (!mounted) return;
     final storage = context.read<StorageService>();
     final remaining = all.where((g) => !_selectedIds.contains(g.id)).toList();
-    await storage.saveBasements(remaining);
+    await storage.saveMusicStudios(remaining);
     _reload();
   }
 
@@ -127,7 +127,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           builder: (_) => AlertDialog(
             backgroundColor: AppTheme.primaryDark,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            title: const Text('Delete Basement?',
+            title: const Text('Delete MusicStudio?',
                 style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
             content: Text(
               'Remove $label from your history? This cannot be undone.',
@@ -233,8 +233,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return Scaffold(
       backgroundColor: AppTheme.primaryDark,
       body: SafeArea(
-        child: FutureBuilder<List<BasementModel>>(
-          future: _basementsFuture,
+        child: FutureBuilder<List<MusicStudioModel>>(
+          future: _musicStudiosFuture,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -367,12 +367,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                     size: 52, color: AppTheme.accentNeon),
                               ),
                               const SizedBox(height: 20),
-                              Text('No basements yet',
+                              Text('No music studios yet',
                                   style:
                                       Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white)),
                               const SizedBox(height: 8),
                               Text(
-                                'Start creating your first basement transformation!',
+                                'Start creating your first music studio transformation!',
                                 style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.5),
                                     fontSize: 14),
@@ -391,11 +391,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
                         itemCount: all.length,
                         itemBuilder: (context, index) {
-                          final basement = all[index];
-                          final selected = _selectedIds.contains(basement.id);
+                          final musicStudio = all[index];
+                          final selected = _selectedIds.contains(musicStudio.id);
 
                           return _HistoryCard(
-                            basement: basement,
+                            musicStudio: musicStudio,
                             buildImage: _buildImage,
                             isSelecting: _isSelecting,
                             isSelected: selected,
@@ -403,13 +403,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               if (_isSelecting) {
                                 setState(() {
                                   if (selected) {
-                                    _selectedIds.remove(basement.id);
+                                    _selectedIds.remove(musicStudio.id);
                                   } else {
-                                    _selectedIds.add(basement.id);
+                                    _selectedIds.add(musicStudio.id);
                                   }
                                 });
                               } else {
-                                _openDetail(context, basement, all);
+                                _openDetail(context, musicStudio, all);
                               }
                             },
                             onLongPress: () {
@@ -417,7 +417,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               if (!_isSelecting) {
                                 setState(() {
                                   _isSelecting = true;
-                                  _selectedIds.add(basement.id);
+                                  _selectedIds.add(musicStudio.id);
                                 });
                               }
                             },
@@ -437,22 +437,22 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
-  void _openDetail(BuildContext ctx, BasementModel basement, List<BasementModel> all) {
+  void _openDetail(BuildContext ctx, MusicStudioModel musicStudio, List<MusicStudioModel> all) {
     showModalBottomSheet(
       context: ctx,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => HistoryDetailSheet(
-        basement: basement,
+        musicStudio: musicStudio,
         buildImage: _buildImage,
         onDelete: () async {
           Navigator.pop(ctx);
-          final confirm = await _showDeleteDialog(ctx, 'this basement');
+          final confirm = await _showDeleteDialog(ctx, 'this music studio');
           if (!confirm) return;
           if (!mounted) return;
           final storage = context.read<StorageService>();
-          final remaining = all.where((g) => g.id != basement.id).toList();
-          await storage.saveBasements(remaining);
+          final remaining = all.where((g) => g.id != musicStudio.id).toList();
+          await storage.saveMusicStudios(remaining);
           _reload();
         },
       ),
@@ -464,7 +464,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 // History Card
 // ─────────────────────────────────────────────────────────
 class _HistoryCard extends StatelessWidget {
-  final BasementModel basement;
+  final MusicStudioModel musicStudio;
   final Widget Function(String) buildImage;
   final bool isSelecting;
   final bool isSelected;
@@ -472,7 +472,7 @@ class _HistoryCard extends StatelessWidget {
   final VoidCallback onLongPress;
 
   const _HistoryCard({
-    required this.basement,
+    required this.musicStudio,
     required this.buildImage,
     required this.isSelecting,
     required this.isSelected,
@@ -506,7 +506,7 @@ class _HistoryCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              buildImage(basement.resultImagePath),
+              buildImage(musicStudio.resultImagePath),
               Positioned.fill(
                 child: Container(
                   decoration: BoxDecoration(
@@ -535,7 +535,7 @@ class _HistoryCard extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            basement.styleName,
+                            musicStudio.styleName,
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w900,
@@ -546,14 +546,14 @@ class _HistoryCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            _formatDate(basement.timestamp),
+                            _formatDate(musicStudio.timestamp),
                             style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.6), fontSize: 12),
                           ),
                         ],
                       ),
                     ),
-                    if (basement.isFavorite)
+                    if (musicStudio.isFavorite)
                       const Icon(Icons.favorite_rounded,
                           color: Colors.redAccent, size: 20),
                   ],
@@ -603,13 +603,13 @@ class _HistoryCard extends StatelessWidget {
 // History Detail Bottom Sheet
 // ─────────────────────────────────────────────────────────
 class HistoryDetailSheet extends StatefulWidget {
-  final BasementModel basement;
+  final MusicStudioModel musicStudio;
   final Widget Function(String) buildImage;
   final VoidCallback onDelete;
 
   const HistoryDetailSheet({
     super.key,
-    required this.basement,
+    required this.musicStudio,
     required this.buildImage,
     required this.onDelete,
   });
@@ -623,7 +623,7 @@ class _HistoryDetailSheetState extends State<HistoryDetailSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final g = widget.basement;
+    final g = widget.musicStudio;
     final screenH = MediaQuery.of(context).size.height;
 
     return Container(
@@ -757,12 +757,12 @@ class _HistoryDetailSheetState extends State<HistoryDetailSheet> {
     );
   }
 
-  void _openFullscreen(BuildContext ctx, BasementModel g) {
+  void _openFullscreen(BuildContext ctx, MusicStudioModel g) {
     Navigator.push(
       ctx,
       MaterialPageRoute(
         builder: (_) => _FullscreenView(
-          basement: g,
+          musicStudio: g,
           buildImage: widget.buildImage,
         ),
       ),
@@ -845,9 +845,9 @@ class _SelectionBar extends StatelessWidget {
 }
 
 class _FullscreenView extends StatelessWidget {
-  final BasementModel basement;
+  final MusicStudioModel musicStudio;
   final Widget Function(String) buildImage;
-  const _FullscreenView({required this.basement, required this.buildImage});
+  const _FullscreenView({required this.musicStudio, required this.buildImage});
 
   @override
   Widget build(BuildContext context) {
@@ -857,7 +857,7 @@ class _FullscreenView extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           InteractiveViewer(
-            child: buildImage(basement.resultImagePath),
+            child: buildImage(musicStudio.resultImagePath),
           ),
           Positioned(
             top: 40,

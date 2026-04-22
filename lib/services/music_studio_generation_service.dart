@@ -1,4 +1,4 @@
-// lib/services/basement_generation_service.dart
+// lib/services/music_studio_generation_service.dart
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -11,38 +11,38 @@ export '../replicate_nano_banana_service_multi.dart'
 
 /// Builds an optimised Replicate prompt from the settings that the
 /// user selected in [CustomStudioScreen].
-class BasementPromptBuilder {
+class MusicStudioPromptBuilder {
   static const _floorMaterials = [
-    'polished concrete',
-    'engineered hardwood',
-    'luxury vinyl plank',
-    'plush carpet',
-    'rubber gym mat',
-    'metallic epoxy',
-    'herringbone wood',
-    'large format tile',
-    'cork flooring',
-    'checkered tile',
+    'acoustic rubber flooring',
+    'premium studio hardwood',
+    'anti-static studio vinyl',
+    'thick sound-absorbing carpet',
+    'heavy-duty equipment matting',
+    'sleek metallic epoxy',
+    'classic herringbone wood',
+    'isolated drum platform',
+    'acoustic cork flooring',
+    'retro studio checkered tile',
   ];
 
   static const _wallFinishes = [
-    'painted drywall',
-    'exposed brick',
-    'wood paneling',
-    'shiplap boards',
-    'stone wall',
-    'raw concrete',
-    'patterned wallpaper',
-    'wainscoting panels',
+    'acoustic foam panels',
+    'wood diffusers',
+    'fabric-wrapped panels',
+    'exposed brick with acoustic treatment',
+    'soundproof studio glass',
+    'raw concrete with diffusers',
+    'heavy sound blankets',
+    'gobo isolation panels',
   ];
 
   static const _ceilingTypes = [
-    'smooth painted drywall ceiling',
-    'exposed industrial pipe ceiling',
-    'drop acoustic tile ceiling',
-    'rustic wood beam ceiling',
-    'elegant tray ceiling',
-    'coffered ceiling with recessed lighting',
+    'suspended acoustic cloud panels',
+    'exposed pipes with bass traps',
+    'professional drop acoustic tiles',
+    'wood beams with diffusers',
+    'corner bass traps',
+    'soundproof double-drywall ceiling',
   ];
 
   static const _lightingStyles = [
@@ -57,12 +57,12 @@ class BasementPromptBuilder {
   ];
 
   static const _amenityTypes = [
-    'mini fridge and beverage station',
-    'full kegerator draft beer setup',
-    'custom wet bar with backsplash',
-    'barista-style coffee station',
-    'filtered water cooler station',
-    'temperature-controlled wine cooler',
+    'analog mixing console',
+    'outboard gear racks',
+    'tape machine setup',
+    'flush-mounted studio monitors',
+    'master MIDI keyboard controller',
+    'hardware synthesizer wall',
   ];
 
   static String build({
@@ -73,13 +73,13 @@ class BasementPromptBuilder {
 
     // ── Preservation prefix ──────────────────────────────────────────────────
     parts.add(
-      'Transform this existing basement photo while preserving the '
+      'Transform this existing music studio photo while preserving the '
       'exact same camera angle, perspective, spatial layout, '
       'and surrounding structure.',
     );
 
     // ── Style ────────────────────────────────────────────────────────────────
-    parts.add('Apply a $styleName basement interior design to the space.');
+    parts.add('Apply a $styleName music studio interior design to the space.');
 
     // ── Room type ────────────────────────────────────────────────────────────
     final roomType = settings['roomType'] as String?;
@@ -218,13 +218,13 @@ class BasementPromptBuilder {
 }
 
 /// Thin wrapper that loads image bytes from a file path and calls the API.
-class BasementGenerationService {
-  BasementGenerationService()
-      : _api = ReplicateBasementAIService(
+class MusicStudioGenerationService {
+  MusicStudioGenerationService()
+      : _api = ReplicateMusicStudioAIService(
           filter: SafePromptFilter(mode: 'strict'),
         );
 
-  final ReplicateBasementAIService _api;
+  final ReplicateMusicStudioAIService _api;
 
   Future<String?> generate({
     required String imagePath,
@@ -235,11 +235,11 @@ class BasementGenerationService {
   }) async {
     final bytes = await File(imagePath).readAsBytes();
     final prompt = manualPrompt ??
-        BasementPromptBuilder.build(
+        MusicStudioPromptBuilder.build(
           styleName: styleName,
           settings: settings,
         );
-    debugPrint('[BasementGeneration] Prompt: $prompt');
+    debugPrint('[MusicStudioGeneration] Prompt: $prompt');
 
     return _api.generateMultiBytes(
       images: [bytes],
