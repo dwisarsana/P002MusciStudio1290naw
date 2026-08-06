@@ -1,5 +1,5 @@
 // lib/screens/onboarding/onboarding_screen.dart
-// Basement AI — Onboarding Screen (Enhanced Survey for User Retention)
+// Music Studio AI — Onboarding Screen (Enhanced Survey for User Retention)
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -23,16 +23,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   final TextEditingController _nameCtl = TextEditingController();
   bool _isFinalizing = false;
 
-  // ── 7 Survey questions for basement personalization ──
+  // ── 7 Survey questions for music studio personalization ──
   final List<_Question> _questions = [
     _Question(
       keyName: 'q_type',
-      title: 'What\'s your basement type?',
+      title: 'What\'s your music studio type?',
       subtitle: 'We\'ll tailor AI designs to fit your landscape.',
       icon: Icons.mic,
       accentEmoji: '🌿',
       options: [
-        _Option('Basement Room', Icons.movie),
+        _Option('MusicStudio Room', Icons.movie),
         _Option('Man Cave', Icons.door_front_door_rounded),
         _Option('Terrace/Balcony', Icons.apartment_rounded),
         _Option('Home Theater', Icons.vertical_align_top_rounded),
@@ -48,7 +48,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       options: [
         _Option('Modern Sanctuary', Icons.local_bar),
         _Option('Cozy Cinema', Icons.villa_rounded),
-        _Option('Zen Basement', Icons.computer),
+        _Option('Zen MusicStudio', Icons.computer),
         _Option('Creator Studio', Icons.agriculture_rounded),
         _Option('Entertaining Space', Icons.groups_rounded),
       ],
@@ -111,7 +111,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     ),
     _Question(
       keyName: 'q_usage',
-      title: 'Main basement usage?',
+      title: 'Main music studio usage?',
       subtitle: 'Helps us design for your lifestyle.',
       icon: Icons.beach_access_rounded,
       accentEmoji: '🍹',
@@ -242,7 +242,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       Image.asset('assets/icon.png', width: 30, height: 30),
                       const SizedBox(width: 10),
                       const Text(
-                        'BASEMENT AI',
+                        'music studio AI',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
@@ -412,7 +412,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ),
                       const SizedBox(height: 24),
                       const Text(
-                        'Building your\npersonalized basement...',
+                        'Building your\npersonalized musicStudio...',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white,
@@ -490,13 +490,13 @@ class _IntroPage extends StatelessWidget {
           ),
           const SizedBox(height: 36),
           const Text(
-            'Redesign Your\nBasement with AI',
+            'Redesign Your\nMusicStudio with AI',
             style: TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w800, height: 1.15, letterSpacing: -0.8),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 14),
           Text(
-            'Upload a photo and let AI instantly redesign your basement — from tropical jungle to zen sanctuary.',
+            'Upload a photo and let AI instantly redesign your music studio — from tropical jungle to zen sanctuary.',
             style: TextStyle(color: Colors.white.withValues(alpha: 0.55), fontSize: 15.5, height: 1.55),
             textAlign: TextAlign.center,
           ),

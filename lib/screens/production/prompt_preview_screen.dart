@@ -3,14 +3,14 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../../models/basement_style.dart';
+import '../../models/music_studio_style.dart';
 import '../../theme/app_theme.dart';
 import '../../src/constant.dart';
 import 'generating_screen.dart';
 
 class PromptPreviewScreen extends StatefulWidget {
   final String imagePath;
-  final BasementStyle style;
+  final MusicStudioStyle style;
   final Map<String, dynamic> settings;
   final String initialPrompt;
 

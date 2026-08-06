@@ -1,33 +1,33 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/basement_model.dart';
+import '../models/music_studio_model.dart';
 
 class StorageService {
-  static const String _historyKey = 'basement_history';
+  static const String _historyKey = 'musicStudio_history';
 
-  Future<void> saveBasements(List<BasementModel> basements) async {
+  Future<void> saveMusicStudios(List<MusicStudioModel> musicStudios) async {
     final prefs = await SharedPreferences.getInstance();
-    final List<String> jsonList = basements.map((g) => jsonEncode(g.toJson())).toList();
+    final List<String> jsonList = musicStudios.map((g) => jsonEncode(g.toJson())).toList();
     await prefs.setStringList(_historyKey, jsonList);
   }
 
-  Future<List<BasementModel>> loadBasements() async {
+  Future<List<MusicStudioModel>> loadMusicStudios() async {
     final prefs = await SharedPreferences.getInstance();
     final List<String>? jsonList = prefs.getStringList(_historyKey);
     
     if (jsonList == null) return [];
 
     return jsonList.map((jsonStr) {
-      return BasementModel.fromJson(jsonDecode(jsonStr));
+      return MusicStudioModel.fromJson(jsonDecode(jsonStr));
     }).toList();
   }
 
   Future<void> toggleFavorite(String id) async {
-    final basements = await loadBasements();
-    final index = basements.indexWhere((g) => g.id == id);
+    final musicStudios = await loadMusicStudios();
+    final index = musicStudios.indexWhere((g) => g.id == id);
     if (index != -1) {
-      final g = basements[index];
-      basements[index] = BasementModel(
+      final g = musicStudios[index];
+      musicStudios[index] = MusicStudioModel(
         id: g.id,
         originalImagePath: g.originalImagePath,
         resultImagePath: g.resultImagePath,
@@ -36,7 +36,7 @@ class StorageService {
         settings: g.settings,
         isFavorite: !g.isFavorite,
       );
-      await saveBasements(basements);
+      await saveMusicStudios(musicStudios);
     }
   }
 

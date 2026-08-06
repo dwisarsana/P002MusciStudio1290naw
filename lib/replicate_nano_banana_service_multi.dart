@@ -66,7 +66,7 @@ class GenerationConfig {
   );
 
   /// Preset: Balanced - preserves layout but allows material changes.
-  /// Default for basement redesign.
+  /// Default for music studio redesign.
   factory GenerationConfig.balanced() => const GenerationConfig(
     structureStrength: 0.92,
     imageStrength: 0.85,
@@ -102,25 +102,25 @@ class GenerationConfig {
   }
 }
 
-class ReplicateBasementAIService {
-  ReplicateBasementAIService({SafePromptFilter? filter})
+class ReplicateMusicStudioAIService {
+  ReplicateMusicStudioAIService({SafePromptFilter? filter})
     : _filter = filter ?? SafePromptFilter(mode: 'strict');
 
   static const _apiToken = 'API_KEY';
   static const _model =
-      'google/nano-banana'; // Generic basement model placeholder
+      'google/nano-banana'; // Generic music studio model placeholder
 
   final _client = http.Client();
   final SafePromptFilter _filter;
 
-  /// Builds an optimized prompt for basement image-to-image generation.
+  /// Builds an optimized prompt for music studio image-to-image generation.
   ///
   /// The prompt is constructed to:
-  /// 1. Explicitly preserve outdoor structure, perspective, and dimensions
-  /// 2. Only modify the specified landscape materials
-  /// 3. Maintain lighting consistency with the original basement photo
+  /// 1. Explicitly preserve indoor structure, perspective, and dimensions
+  /// 2. Only modify the specified studio materials
+  /// 3. Maintain lighting consistency with the original music studio photo
   /// 4. Keep the same camera angle and composition
-  static String buildBasementPrompt({
+  static String buildMusicStudioPrompt({
     required Map<String, dynamic> config,
     Map<String, dynamic>? layoutConfig,
   }) {
@@ -128,21 +128,21 @@ class ReplicateBasementAIService {
 
     // ── Structure Preservation Prefix ──
     parts.add(
-      'Transform this existing basement photo while preserving the exact same '
-      'outdoor structure, dimensions, camera angle, perspective, boundary positions, '
+      'Transform this existing music studio photo while preserving the exact same '
+      'indoor structure, dimensions, camera angle, perspective, boundary positions, '
       'and spatial layout.',
     );
 
     // ── Style ──
     final style = config['style'] as String? ?? 'Modern';
-    parts.add('Apply a $style basement design style.');
+    parts.add('Apply a $style music studio design style.');
 
     // ── Cabinet ──
     final cabinet = config['cabinet_finish'] as String?;
     if (cabinet != null && cabinet.isNotEmpty) {
       parts.add(
-        'Replace cabinet doors and drawer fronts with $cabinet finish, '
-        'keeping the same cabinet layout, sizes, and positions.',
+        'Apply $cabinet acoustic treatment on the walls, '
+        'keeping the same room structure.',
       );
     }
 
@@ -150,8 +150,8 @@ class ReplicateBasementAIService {
     final countertop = config['countertop_type'] as String?;
     if (countertop != null && countertop.isNotEmpty) {
       parts.add(
-        'Change countertop surfaces to $countertop material '
-        'while maintaining the same countertop shape and dimensions.',
+        'Change the studio desk and equipment racks to $countertop material '
+        'while maintaining the same desk layout.',
       );
     }
 
@@ -159,7 +159,7 @@ class ReplicateBasementAIService {
     final backsplash = config['backsplash'] as String?;
     if (backsplash != null && backsplash.isNotEmpty) {
       parts.add(
-        'Apply $backsplash backsplash between countertops and upper cabinets.',
+        'Add $backsplash studio gear and instruments.',
       );
     }
 
@@ -167,7 +167,7 @@ class ReplicateBasementAIService {
     final flooring = config['flooring'] as String?;
     if (flooring != null && flooring.isNotEmpty) {
       parts.add(
-        'Change floor material to $flooring, matching the existing floor area.',
+        'Change studio floor material to $flooring, matching the existing floor area.',
       );
     }
 
@@ -175,7 +175,7 @@ class ReplicateBasementAIService {
     final appliance = config['appliance_finish'] as String?;
     if (appliance != null && appliance.isNotEmpty) {
       parts.add(
-        'Update appliance finishes to $appliance, keeping appliances '
+        'Update studio monitors and main gear to $appliance, keeping gear '
         'in their exact same positions and sizes.',
       );
     }
@@ -183,13 +183,13 @@ class ReplicateBasementAIService {
     // ── Hardware ──
     final hardware = config['hardware'] as String?;
     if (hardware != null && hardware.isNotEmpty) {
-      parts.add('Use $hardware cabinet hardware and handles.');
+      parts.add('Use $hardware for microphone stands and seating.');
     }
 
     // ── Sink ──
     final sink = config['sink'] as String?;
     if (sink != null && sink.isNotEmpty) {
-      parts.add('Install a $sink style sink in the existing sink location.');
+      parts.add('Install $sink lighting fixtures in the room.');
     }
 
     // ── Lighting ──
@@ -218,11 +218,11 @@ class ReplicateBasementAIService {
 
       if (hasIsland) {
         parts.add(
-          'Include a decorative basement island feature if space allows.',
+          'Include a central mixing console or desk if space allows.',
         );
       }
       if (hasBreakfastBar) {
-        parts.add('Add a breakfast bar counter extension for casual seating.');
+        parts.add('Add a comfortable seating area for clients and producers.');
       }
       if (openConcept) {
         parts.add('Maintain an open concept flow to adjacent rooms.');
@@ -291,9 +291,9 @@ class ReplicateBasementAIService {
     return 'data:image/jpeg;base64,$b64';
   }
 
-  /// Generates a basement redesign image using image-to-image transformation.
+  /// Generates a music studio redesign image using image-to-image transformation.
   ///
-  /// [images] - Source basement photo(s) as byte arrays.
+  /// [images] - Source music studio photo(s) as byte arrays.
   /// [prompt] - Text description of desired changes.
   /// [config] - Generation parameters controlling similarity to original.
   Future<String?> generateMultiBytes({
@@ -332,8 +332,8 @@ class ReplicateBasementAIService {
 
         // Negative prompt to prevent unwanted changes
         'negative_prompt':
-            'different outdoor space, different angle, different perspective, '
-            'different layout, distorted basement, warped landscape, '
+            'different indoor space, different angle, different perspective, '
+            'different layout, distorted musicStudio, warped landscape, '
             'different fence positions, different yard size, '
             'cartoon, illustration, painting, sketch, drawing, '
             'blurry, low quality, artifacts, watermark, text',

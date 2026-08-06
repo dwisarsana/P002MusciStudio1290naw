@@ -4,7 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../services/storage_service.dart';
-import '../../models/basement_model.dart';
+import '../../models/music_studio_model.dart';
 import '../../mock/mock_data.dart';
 import '../../widgets/glass_container.dart';
 
@@ -16,12 +16,12 @@ class AnalyticsScreen extends StatefulWidget {
 }
 
 class _AnalyticsScreenState extends State<AnalyticsScreen> {
-  late Future<List<BasementModel>> _basementsFuture;
+  late Future<List<MusicStudioModel>> _musicStudiosFuture;
 
   @override
   void initState() {
     super.initState();
-    _basementsFuture = context.read<StorageService>().loadBasements();
+    _musicStudiosFuture = context.read<StorageService>().loadMusicStudios();
   }
 
   @override
@@ -29,26 +29,26 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
     return Scaffold(
       backgroundColor: AppTheme.warmSand,
       appBar: AppBar(
-        title: const Text("Basement Profile"),
+        title: const Text("MusicStudio Profile"),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: FutureBuilder<List<BasementModel>>(
-        future: _basementsFuture,
+      body: FutureBuilder<List<MusicStudioModel>>(
+        future: _musicStudiosFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
 
-          final basements = snapshot.data ?? [];
-          final allBasements = [...basements, ...MockData.initialHistory];
+          final musicStudios = snapshot.data ?? [];
+          final allMusicStudios = [...musicStudios, ...MockData.initialHistory];
           
           // Analytics Logic
-          int total = allBasements.length;
+          int total = allMusicStudios.length;
           
           // Style Distribution
           final styleCounts = <String, int>{};
-          for (var g in allBasements) {
+          for (var g in allMusicStudios) {
             styleCounts[g.styleName] = (styleCounts[g.styleName] ?? 0) + 1;
           }
           
@@ -56,7 +56,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
 
           // Season Distribution (mock settings check)
           final seasonCounts = <String, int>{};
-          for (var g in allBasements) {
+          for (var g in allMusicStudios) {
             final season = g.settings['season'] as String? ?? 'Unknown';
             seasonCounts[season] = (seasonCounts[season] ?? 0) + 1;
           }

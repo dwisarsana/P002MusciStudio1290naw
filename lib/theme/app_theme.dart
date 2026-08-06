@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // Primary Colors - Basement AI Palette
-  static const Color primaryDark = Color(0xFF1E1E1E); // Deep background
-  static const Color accentNeon = Color(0xFF00FFCC); // Neon cyan for accents
-  static const Color secondaryNeon = Color(0xFFFF007F); // Neon pink for highlights
-  static const Color deepSoil = Color(0xFF121212); // Darker background
-  static const Color warmSand = Color(0xFF2C2C2C); // Card background
-  static const Color mistWhite = Color(0xFFE0E0E0); // Light text
-  static const Color sunGlow = Color(0xFFFFD700); // Gold for premium/stars
-  static const Color skyBlue = Color(0xFF00BFFF); // Blue for specific highlights
-  static const Color slate = Color(0xFF888888); // Subtitle text
-  static const Color charcoal = Color(0xFF1A1A1A); // Dark elements
+  // Primary Colors - Music Studio AI Palette
+  static const Color primaryDark = Color(0xFF0F172A); // Slate 900
+  static const Color accentNeon = Color(0xFF8B5CF6); // Violet 500
+  static const Color secondaryNeon = Color(0xFF06B6D4); // Cyan 500
+  static const Color deepSoil = Color(0xFF020617); // Slate 950
+  static const Color warmSand = Color(0xFF1E293B); // Slate 800
+  static const Color mistWhite = Color(0xFFF1F5F9); // Slate 100
+  static const Color sunGlow = Color(0xFFF59E0B); // Amber 500
+  static const Color skyBlue = Color(0xFF3B82F6); // Blue 500
+  static const Color slate = Color(0xFF94A3B8); // Slate 400
+  static const Color charcoal = Color(0xFF0F172A); // Slate 900
   static const Color cream = Color(0xFFF5F5F5); // Off-white
 
   // Gradients for existing widgets compatibility
@@ -99,5 +99,5 @@ class AppTheme {
       );
 
   // Compatibility alias for lightTheme
-  static ThemeData get lightTheme => theme; // Always use dark theme for Basement AI
+  static ThemeData get lightTheme => theme; // Always use dark theme for Music Studio AI
 }

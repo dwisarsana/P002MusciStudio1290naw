@@ -269,14 +269,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'Basement AI v1.0.4',
+                      'Music Studio AI v1.0.4',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.2),
                           fontSize: 12),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Made with ♥ by Basement Team',
+                      'Made with ♥ by Music Studio Team',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.1),
                           fontSize: 10),

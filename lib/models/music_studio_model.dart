@@ -1,4 +1,4 @@
-class BasementModel {
+class MusicStudioModel {
   final String id;
   final String originalImagePath;
   final String resultImagePath;
@@ -7,7 +7,7 @@ class BasementModel {
   final Map<String, dynamic> settings;
   final bool isFavorite;
 
-  const BasementModel({
+  const MusicStudioModel({
     required this.id,
     required this.originalImagePath,
     required this.resultImagePath,
@@ -29,8 +29,8 @@ class BasementModel {
     };
   }
 
-  factory BasementModel.fromJson(Map<String, dynamic> json) {
-    return BasementModel(
+  factory MusicStudioModel.fromJson(Map<String, dynamic> json) {
+    return MusicStudioModel(
       id: json['id'],
       originalImagePath: json['originalImagePath'],
       resultImagePath: json['resultImagePath'],

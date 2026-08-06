@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/glass_container.dart';
 import '../../mock/mock_data.dart';
-import '../../models/basement_model.dart';
+import '../../models/music_studio_model.dart';
 import '../../services/storage_service.dart';
 import '../account/history_screen.dart';
 import '../account/settings_screen.dart';
@@ -114,7 +114,7 @@ class HomeScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Basement AI",
+                              "Music Studio AI",
                               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                                     color: Colors.white,
                                     fontSize: 42,
@@ -240,11 +240,11 @@ class HomeScreen extends StatelessWidget {
               ),
 
               SliverToBoxAdapter(
-                child: FutureBuilder<List<BasementModel>>(
-                  future: context.read<StorageService>().loadBasements(),
+                child: FutureBuilder<List<MusicStudioModel>>(
+                  future: context.read<StorageService>().loadMusicStudios(),
                   builder: (context, snapshot) {
-                    final basements = snapshot.data ?? [];
-                    if (basements.isEmpty) {
+                    final musicStudios = snapshot.data ?? [];
+                    if (musicStudios.isEmpty) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 24),
                         child: Text("Start your first project to see it here.", style: TextStyle(color: Colors.white.withValues(alpha: 0.3), fontSize: 14)),
@@ -257,11 +257,11 @@ class HomeScreen extends StatelessWidget {
                         scrollDirection: Axis.horizontal,
                         padding: const EdgeInsets.symmetric(horizontal: 24),
                         physics: const BouncingScrollPhysics(),
-                        itemCount: basements.length > 5 ? 5 : basements.length,
+                        itemCount: musicStudios.length > 5 ? 5 : musicStudios.length,
                         itemBuilder: (context, index) {
-                          final basement = basements[index];
+                          final musicStudio = musicStudios[index];
                           return _GlassProjectCard(
-                            basement: basement,
+                            musicStudio: musicStudio,
                             imageBuilder: _buildHistoryImage,
                             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())),
                           ).animate().fadeIn(delay: (100 * index).ms).slideX(begin: 0.2);
@@ -288,7 +288,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "Professional architectural styles for your basement",
+                        "Professional architectural styles for your music studio",
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white54),
                       ),
                     ],
@@ -351,11 +351,11 @@ class _HeaderIconAction extends StatelessWidget {
 }
 
 class _GlassProjectCard extends StatelessWidget {
-  final BasementModel basement;
+  final MusicStudioModel musicStudio;
   final Widget Function(String) imageBuilder;
   final VoidCallback onTap;
 
-  const _GlassProjectCard({required this.basement, required this.imageBuilder, required this.onTap});
+  const _GlassProjectCard({required this.musicStudio, required this.imageBuilder, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -379,7 +379,7 @@ class _GlassProjectCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              imageBuilder(basement.resultImagePath),
+              imageBuilder(musicStudio.resultImagePath),
               Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -403,7 +403,7 @@ class _GlassProjectCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        basement.styleName.toUpperCase(),
+                        musicStudio.styleName.toUpperCase(),
                         style: const TextStyle(color: AppTheme.primaryDark, fontWeight: FontWeight.w900, fontSize: 9),
                       ),
                     ),

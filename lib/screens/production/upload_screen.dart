@@ -45,7 +45,7 @@ class _UploadScreenState extends State<UploadScreen>
     {
       'icon': Icons.hd_rounded,
       'title': 'High Resolution',
-      'desc': 'Clear photos produce more detailed basement designs',
+      'desc': 'Clear photos produce more detailed music studio designs',
       'color': const Color(0xFFB39DDB),
     },
   ];
@@ -180,7 +180,7 @@ class _UploadScreenState extends State<UploadScreen>
             ),
           ),
           Text(
-            'Add Your Basement Photo',
+            'Add Your MusicStudio Photo',
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
@@ -316,7 +316,7 @@ class _UploadScreenState extends State<UploadScreen>
                           border: Border.all(color: AppTheme.accentNeon.withValues(alpha: 0.2)),
                         ),
                         child: const Text(
-                          "AI WILL ANALYZE YOUR BASEMENT SPACE",
+                          "AI WILL ANALYZE YOUR music studio SPACE",
                           style: TextStyle(
                             color: AppTheme.accentNeon,
                             fontSize: 10,

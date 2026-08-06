@@ -11,9 +11,9 @@ class ParallaxButton extends StatelessWidget {
   const ParallaxButton({
     super.key,
     required this.onTap,
-    this.label = 'Create New Basement Vision',
-    this.subLabel = 'Powered by Basement AI',
-    this.imagePath = 'assets/images/styles/industrial_gym.jpeg',
+    this.label = 'Create New MusicStudio Vision',
+    this.subLabel = 'Powered by Music Studio AI',
+    this.imagePath = 'assets/images/styles/podcasting_studio.jpeg',
   });
 
   Widget _buildImage() {
